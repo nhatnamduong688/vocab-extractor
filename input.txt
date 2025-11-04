@@ -1,0 +1,163 @@
+-----
+
+So you are in a front-end system design interview and you got asked "design a typeahead search box". Sounds simple, right? But the moment you start explaining, you hit a wall. Should I start with components? Should I talk about APIs? How about handling loading status and network errors? It's overwhelming... unless you have a structure.
+
+That's where the **CC-DOOR framework** comes in. It's a mental model I use to stay organized, cover what interviewers care about, and show senior-level thinking.
+
+Today, I will show you how I apply the CC-DOOR framework step-by-step to design a fully-featured typeahead component.
+
+**CC-DOOR** stands for:
+
+  * **C**ollected information
+  * **C**omponent structure
+  * **D**ata modeling
+  * **A**PI design
+  * **O**ptimization strategies
+
+Think of this as a layered system. Start with understanding the problem, then build up towards architecture and refinement.
+
+-----
+
+### **Example of a Typeahead Component**
+
+A typeahead search component is something you would use on Google. When you want to search for "react," for example, as you type, you can see it has autocompletion for you that matches what you typed.
+
+That's one form of typeahead. This is a very typical one where, when you type, it will send a request to a remote server and get a response to render this list. As you can see, there are some icons like search by voice, by image, or a clear button.
+
+For some other scenarios, for example, if I want to search for "Perth," because I live in Australia, the data can be fetched before I even type. It could be searching against a local dataset instead of sending requests to a remote server.
+
+-----
+
+### **✅ Step 1: C - Collect Information (Clarification Questions)**
+
+The very first question I would normally ask is about **scale**.
+
+  * What is the scale of the application? Is it millions of records or just a few hundred?
+
+The second one is about the **devices** we want to support.
+
+  * Is it mobile, desktop, or both? Are there other variations?
+
+Then I would like to ask about the **data**.
+
+  * Where is the data stored? Do we need an API to fetch remote data, or are we searching against a local dataset?
+
+We can also ask questions like:
+
+  * Do we need to **personalize** the search results?
+  * Do we need to **paginate** the results (scroll to load more), or do we show only the top X items?
+
+This is all about the happy path. To demonstrate more depth, you can ask questions like:
+
+  * How should we handle **errors**?
+  * How can we show an indicator for the **loading status**?
+  * What if the system is **offline**?
+  * What **types of content** do we support in each list item (text, images, icons)?
+  * Are there any **accessibility considerations**, like keyboard navigation?
+
+This "collecting information" step should take around five minutes. It will help you have a full understanding of the scope of the design.
+
+-----
+
+### **🧩 Step 2: C - Component Structure**
+
+The typeahead component is not super complicated, but it can be. We need to design its overall structure.
+
+**UI Structure:**
+
+  * An **input box**, possibly with a search icon or a clear button.
+  * A **list of results**.
+  * Each **list item** can be simple (just text) or complex (image, description, links).
+
+**Unhappy Paths:**
+
+  * **Loading State:** We probably will be showing something like a loading indicator or a skeleton UI.
+  * **Error State:** We will need to consider an error message in some way.
+  * **Offline State:** You need to show a message to your user, like "Currently the server is offline."
+
+**Other Discussion Points:**
+
+  * **State Management:** Where does the state live? You can use React Context, Redux, or another library.
+  * **Headless Component Pattern:** This is a good pattern to consider for decoupling logic from the UI.
+  * **UI Library / Design System:** Can we leverage an existing UI library?
+  * **Keyboard Navigation:** For accessibility, users should be able to use navigation keys to move through the list items.
+
+-----
+
+### **📊 Step 3: D - Data Modeling**
+
+This step defines the shape of the data we'll be working with.
+
+**Basic Item Structure:**
+
+```
+{
+  "id": "string",
+  "label": "string",
+  "url": "string" (optional),
+  "image": "string" (optional)
+}
+```
+
+**Variations:**
+
+  * **Grouped List:** You might have multiple sections in a search result (e.g., "Trending," "Recent").
+  * **Paginated Items:** If you need to support pagination, the data structure will need to include page information.
+    ```
+    {
+      "items": [...],
+      "pageInfo": {
+        "pageNumber": 1,
+        "pageSize": 10,
+        "hasNext": true
+      }
+    }
+    ```
+
+-----
+
+### **📡 Step 4: A - API Design**
+
+Now we can talk about how the front-end gets data from the server.
+
+**REST API (Default Choice):**
+
+  * **Endpoint:** `GET /api/search?query={urlEncodedQuery}`
+  * It's a standard `GET` request. You can add parameters for pagination (`pageSize`, `pageNumber`).
+
+**GraphQL (Alternative):**
+
+  * This is another way to organize your API. The client composes a query to fetch exactly the data it needs.
+  * It's a good practice to mention different variations and discuss the pros and cons of each option (e.g., flexibility, ease of extension).
+
+**Other Considerations:**
+
+  * **WebSockets:** Consider this if you have real-time requirements (not common for typeahead).
+  * **Caching Mechanism:** If we type very fast, we want to save the results for later because network requests are expensive, especially on mobile devices.
+
+-----
+
+### **🚀 Step 5: O - Optimization Strategies**
+
+This is the most important part of the CC-DOOR framework because it demonstrates senior-level thinking.
+
+**Performance:**
+
+  * **Debounce / Throttling:** We don't want to send a network request for every keystroke. Use **debounce** to wait until the user stops typing.
+  * **Handling Race Conditions:** You will definitely run into race conditions where a previous request responds slower than a later request. You can use an `AbortController` to cancel previous requests.
+  * **Caching:** You can talk about caching in different layers (front-end, gateway, reverse proxy, back-end) and cache invalidation strategies.
+
+**Other Key Areas:**
+
+  * **Security:** How do you manage tokens? How do you prevent security vulnerabilities?
+  * **Accessibility:** Talk about semantic HTML, ARIA labels, and how to test accessibility.
+  * **Offline Handling, Loading Status, Error Handling:** How do you make the user experience robust?
+  * **Internationalization:** How do you support different languages?
+
+You should leave **10 to 15 minutes** for this optimization section. This is where you demonstrate the breadth of your knowledge. You're not only considering making it work; you're also considering how to make your application more robust, secure, fast, and accessible. That's how you differentiate a senior role from a mid-level role.
+
+-----
+
+So, that's how I apply the CC-DOOR framework to a real front-end system design problem. It helps me stay calm, organized, and cover all the key angles interviewers care about.
+
+Now it's your turn. Try applying it to a different component like pagination or a modal dialog and let me know how it goes\!
