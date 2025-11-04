@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 # vocab_extractor.py (config-driven version)
 import argparse
 import csv
@@ -11,20 +12,20 @@ import re
 # ================ CONFIGURATION ====================
 CONFIG = {
     "FILTER": {
-        "allowed_pos": ["ADJ"],  # <== danh sách POS muốn lấy: VERB, ADJ, NOUN, ADV...
-        "min_phrase_length": 1,       # ✅ số từ tối thiểu trong cụm
-        "remove_duplicates": True,    # ✅ bỏ trùng lặp
-        "exclude_stopwords": True,    # ✅ bỏ stopwords (khi lọc word)
+        "allowed_pos": [],  # De trong = lay tat ca POS (VERB, ADJ, NOUN, ADV...)
+        "min_phrase_length": 2,       # Chi lay cum tu co it nhat 2 tu
+        "remove_duplicates": True,    # bo trung lap
+        "exclude_stopwords": True,    # bo stopwords (khi loc word)
     },
     "INCLUDE": {
-        "single_words": True,         # ✅ lấy word đơn
-        "phrasal_verbs": False,        # ✅ lấy phrasal verbs (look up, go over)
-        "verb_prep": False,            # ✅ lấy cụm VERB + PREP + NOUN
-        "collocations": False,         # ✅ lấy collocations (adj+noun, noun+noun)
-        "noun_phrases": False,         # ✅ lấy noun phrases dài
+        "single_words": False,        # TAT tu don - chi lay cum tu
+        "phrasal_verbs": True,        # lay phrasal verbs (look up, go over)
+        "verb_prep": True,            # lay cum VERB + PREP + NOUN (focus on, deal with)
+        "collocations": True,         # lay collocations (adj+noun, noun+noun)
+        "noun_phrases": True,         # lay noun phrases dai
     },
     "DEFINITION": {
-        "use_wordnet": True,          # ✅ có tra nghĩa WordNet
+        "use_wordnet": True,          # co tra nghia WordNet
     }
 }
 # ===================================================
