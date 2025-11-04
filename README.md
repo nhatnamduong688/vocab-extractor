@@ -2,6 +2,8 @@
 
 A Python tool that extracts English vocabulary from text files with flexible configuration options.
 
+🎴 **NEW:** Export to Anki flashcards! Check out [anki-vocab-generator](https://github.com/nhatnamduong688/anki-vocab-generator) to convert your CSV output to beautiful Anki decks.
+
 ## Features
 
 - Extract single words with POS tagging
@@ -78,6 +80,30 @@ text,type,pos/structure,lemma,definition
 beautiful,word,ADJ,beautiful,delighting the senses or exciting intellectual or emotional admiration
 example,word,NOUN,example,an item of information that is typical of a class or group
 ```
+
+## Next Steps: Create Anki Flashcards
+
+After extracting vocabulary, convert your CSV to Anki decks:
+
+```bash
+# Clone anki-vocab-generator
+git clone https://github.com/nhatnamduong688/anki-vocab-generator.git
+cd anki-vocab-generator
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Generate Anki deck
+python generator.py ../vocab-extractor/output.csv -n "My Vocabulary Deck"
+
+# Import the generated .apkg file into Anki!
+```
+
+Learn more: [anki-vocab-generator](https://github.com/nhatnamduong688/anki-vocab-generator)
+
+## Related Projects
+
+- [anki-vocab-generator](https://github.com/nhatnamduong688/anki-vocab-generator) - Convert CSV vocabulary to Anki flashcards
 
 ## License
 
